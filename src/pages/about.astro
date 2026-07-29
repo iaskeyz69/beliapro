@@ -20,13 +20,14 @@ const members = [
   },
   {
     name: 'Amal',
-    title: 'Treasurer & Secretary',
+    title: 'Treasurer',
     image: encodeURI('/images/Amal  - treasurer & Secretary .png'),
   },
   {
-    name: 'Hazim Mus',
+    name: 'Hazim',
     title: 'Committee Member',
-    image: encodeURI('/images/Hazim Mus - committee member .jpeg'),
+    image: encodeURI('/images/Are-Jim.jpeg'),
+    imageClass: 'scale-110 object-[center_30%]',
   },
 ];
 
@@ -184,7 +185,10 @@ const coreObjectives = [
             <Reveal delay={i * 100} class="group w-full max-w-[280px]">
               <div class="aspect-[4/5] overflow-hidden rounded-[20px] border border-white/10 mb-stack-md relative bg-surface-container">
                 <img
-                  class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  class:list={[
+                    'w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105',
+                    member.imageClass,
+                  ]}
                   alt={`${member.name}, ${member.title}`}
                   src={member.image}
                 />
