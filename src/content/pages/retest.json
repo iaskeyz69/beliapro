@@ -1,0 +1,16 @@
+{
+  "title": "Retest",
+  "published": true,
+  "frame": "plain",
+  "sections": [
+    {
+      "discriminant": "richText",
+      "value": {
+        "variant": "center",
+        "heading": "Retest",
+        "body": "Halaman ujian sementara.",
+        "showDivider": false
+      }
+    }
+  ]
+}
