@@ -16,6 +16,7 @@ import NewsList from './NewsList.astro';
 import Gallery from './Gallery.astro';
 import Testimonials from './Testimonials.astro';
 import RichText from './RichText.astro';
+import Downloads from './Downloads.astro';
 
 interface Props {
   sections: Section[];
@@ -59,6 +60,8 @@ const { sections } = Astro.props;
         return <Testimonials {...section.value} />;
       case 'richText':
         return <RichText {...section.value} />;
+      case 'downloads':
+        return <Downloads {...section.value} />;
       default:
         return null;
     }

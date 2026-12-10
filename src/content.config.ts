@@ -14,6 +14,15 @@ const blog = defineCollection({
     featured: z.boolean().optional().default(false),
     draft: z.boolean().optional().default(false),
     seoDescription: z.string().optional(),
+    attachments: z
+      .array(
+        z.object({
+          label: z.string().optional().default(''),
+          file: z.string().nullable().optional(),
+        }),
+      )
+      .optional()
+      .default([]),
   }),
 });
 

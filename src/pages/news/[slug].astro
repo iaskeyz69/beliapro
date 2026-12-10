@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import AttachmentList from '../../components/AttachmentList.astro';
 import { getCollection, render } from 'astro:content';
 import { getSettings } from '../../lib/content';
 import { imageSrc } from '../../lib/format';
@@ -62,6 +63,8 @@ function formatDate(date: Date) {
         <Content />
       </div>
 
+      <AttachmentList items={post.data.attachments} />
+
       <div class="mt-section-gap pt-12 border-t border-white/10">
         <a
           href={settings.articleBackHref}
@@ -93,5 +96,9 @@ function formatDate(date: Date) {
   :global(.prose a) {
     color: #ffd600;
     font-weight: 600;
+  }
+  :global(.prose img) {
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
 </style>

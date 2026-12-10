@@ -47,6 +47,18 @@ function imageChoice(label: string) {
   );
 }
 
+const uploadNote =
+  'Saved into this repository. Keep each file under about 20 MB. PDF, Word, Excel, PowerPoint, images, and zip files are the expected types.';
+
+function attachmentFile(directory: string, publicPath: string) {
+  return fields.file({
+    label: 'File',
+    directory,
+    publicPath,
+    description: uploadNote,
+  });
+}
+
 const button = fields.object({
   label: fields.text({ label: 'Label' }),
   href: fields.text({ label: 'Link' }),
@@ -491,6 +503,26 @@ export default config({
                 phone: fields.text({ label: 'Phone number' }),
               }),
             },
+            downloads: {
+              label: 'Downloads',
+              itemLabel: (props) => props.fields.heading.value || 'Downloads',
+              schema: fields.object({
+                eyebrow: fields.text({ label: 'Eyebrow' }),
+                heading: fields.text({ label: 'Heading' }),
+                intro: fields.text({ label: 'Introduction', multiline: true }),
+                files: fields.array(
+                  fields.object({
+                    label: fields.text({ label: 'Label' }),
+                    file: attachmentFile('public/uploads/pages', '/uploads/pages/'),
+                  }),
+                  {
+                    label: 'Files',
+                    description: uploadNote,
+                    itemLabel: (props) => props.fields.label.value || 'File',
+                  },
+                ),
+              }),
+            },
             newsList: {
               label: 'News listing',
               itemLabel: () => 'News listing',
@@ -608,8 +640,21 @@ export default config({
           multiline: true,
           description: 'Optional. The excerpt is used when this is empty.',
         }),
+        attachments: fields.array(
+          fields.object({
+            label: fields.text({ label: 'Label', description: 'The name readers see on the download link.' }),
+            file: attachmentFile('public/uploads/news', '/uploads/news/'),
+          }),
+          {
+            label: 'Attachments',
+            description: `${uploadNote} Shown as a download list at the end of the article.`,
+            itemLabel: (props) => props.fields.label.value || 'Attachment',
+          },
+        ),
         content: fields.mdx({
           label: 'Article',
+          description:
+            'Use the image button in the editor to upload a picture into the article. Uploads are stored in the repository under public/images/uploads. Keep each image under about 20 MB.',
           extension: 'md',
           options: {
             link: true,

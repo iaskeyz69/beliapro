@@ -12,10 +12,10 @@ Open **Site settings**, **Pages**, or **News** in the admin.
 | Area | What it controls |
 | --- | --- |
 | Site settings | Site name, canonical URL, default SEO description, logo, header button, navigation menu, footer text, footer columns, copyright, social links, news date language, article title suffix |
-| Pages | Every page, built from sections you can add, remove, and reorder: hero, page header, image and text, feature grid, statistics, numbered principles, icon list, team, programme grid, call to action, contact form, contact details, news listing, gallery, testimonials, and text |
+| Pages | Every page, built from sections you can add, remove, and reorder: hero, page header, image and text, feature grid, statistics, numbered principles, icon list, team, programme grid, call to action, contact form, contact details, news listing, gallery, testimonials, text, and downloads |
 | Each page | SEO title, description, and social image (paste a path or upload) |
 | Section images | Paste a URL or upload a file |
-| News | Articles with title, date, category, excerpt, cover (URL or upload), featured flag, draft flag, and the article body |
+| News | Articles with title, date, category, excerpt, cover (URL or upload), featured flag, draft flag, the article body, inline images, and an attachments list |
 | New pages | Create a page, keep its slug, and it is published at `/{slug}`. Add it to the menu under Site settings → Navigation |
 
 The homepage file is `home`. It is always served at `/`. Leave that slug as `home`.
@@ -112,6 +112,12 @@ Redeploy after saving the variables (**Deployments** → **⋯** → **Redeploy*
 1. GitHub → `iaskeyz69/beliapro` → **Settings** → **Collaborators** (or team access).
 2. Invite the person and give them the **Write** role. Read access can view the repo but cannot save in Keystatic.
 3. They open [https://beliapro.org/keystatic](https://beliapro.org/keystatic) and sign in with GitHub.
+
+## Uploads
+
+Images, article pictures, news attachments, and page downloads are written into the repository (`public/images/uploads/`, `public/uploads/news/`, and `public/uploads/pages/`). A production save commits those files, and the next Vercel build serves them.
+
+Keep each upload under about **20 MB**. GitHub rejects files over 100 MB, and large binaries make the repository slow to clone. News attachments are meant for PDFs, Word, Excel, PowerPoint, images, and zip files. In an article, use the image button in the editor to place a picture in the body.
 
 ## Commands
 
