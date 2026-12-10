@@ -1,0 +1,66 @@
+---
+import type { Section } from '../../lib/content';
+import Hero from './Hero.astro';
+import PageHeader from './PageHeader.astro';
+import ImageText from './ImageText.astro';
+import FeatureGrid from './FeatureGrid.astro';
+import Stats from './Stats.astro';
+import Principles from './Principles.astro';
+import IconList from './IconList.astro';
+import Team from './Team.astro';
+import Programs from './Programs.astro';
+import Cta from './Cta.astro';
+import ContactForm from './ContactForm.astro';
+import ContactDetails from './ContactDetails.astro';
+import NewsList from './NewsList.astro';
+import Gallery from './Gallery.astro';
+import Testimonials from './Testimonials.astro';
+import RichText from './RichText.astro';
+
+interface Props {
+  sections: Section[];
+}
+
+const { sections } = Astro.props;
+---
+
+{
+  sections.map((section) => {
+    switch (section.discriminant) {
+      case 'hero':
+        return <Hero {...section.value} />;
+      case 'pageHeader':
+        return <PageHeader {...section.value} />;
+      case 'imageText':
+        return <ImageText {...section.value} />;
+      case 'featureGrid':
+        return <FeatureGrid {...section.value} />;
+      case 'stats':
+        return <Stats {...section.value} />;
+      case 'principles':
+        return <Principles {...section.value} />;
+      case 'iconList':
+        return <IconList {...section.value} />;
+      case 'team':
+        return <Team {...section.value} />;
+      case 'programs':
+        return <Programs {...section.value} />;
+      case 'cta':
+        return <Cta {...section.value} />;
+      case 'contactForm':
+        return <ContactForm {...section.value} />;
+      case 'contactDetails':
+        return <ContactDetails {...section.value} />;
+      case 'newsList':
+        return <NewsList {...section.value} />;
+      case 'gallery':
+        return <Gallery {...section.value} />;
+      case 'testimonials':
+        return <Testimonials {...section.value} />;
+      case 'richText':
+        return <RichText {...section.value} />;
+      default:
+        return null;
+    }
+  })
+}

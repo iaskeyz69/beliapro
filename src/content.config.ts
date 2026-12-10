@@ -9,8 +9,11 @@ const blog = defineCollection({
     date: z.coerce.date(),
     category: z.string(),
     excerpt: z.string(),
-    image: z.string(),
+    image: z.string().optional().default(''),
+    cover: z.string().optional(),
     featured: z.boolean().optional().default(false),
+    draft: z.boolean().optional().default(false),
+    seoDescription: z.string().optional(),
   }),
 });
 

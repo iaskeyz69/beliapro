@@ -1,0 +1,142 @@
+{
+  "title": "Programmes",
+  "published": true,
+  "frame": "padded",
+  "seoTitle": "Programmes | BELIAPRO",
+  "seoDescription": "BELIAPRO programmes in leadership, culture, sports, community development, environment, and life skills for Malaysian youth.",
+  "ogImage": "/images/programs.png",
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "variant": "programs",
+        "eyebrow": "",
+        "badge": "Youth Development",
+        "heading": "Our Programmes.",
+        "body": "BELIAPRO offers a wide range of programmes aligned with our constitution — promoting youth involvement in culture, environment, sports, health, spirituality, social welfare, leadership, skills, and entrepreneurship.",
+        "image": {
+          "discriminant": "url",
+          "value": ""
+        },
+        "imageAlt": ""
+      }
+    },
+    {
+      "discriminant": "programs",
+      "value": {
+        "allLabel": "All Programmes",
+        "categories": [
+          "All Programmes",
+          "Leadership",
+          "Culture",
+          "Sports",
+          "Community",
+          "Environment",
+          "Education"
+        ],
+        "items": [
+          {
+            "category": "Leadership",
+            "title": "Leadership & Entrepreneurship",
+            "description": "Training programmes that develop leadership skills, entrepreneurial thinking, and the confidence to lead community initiatives.",
+            "icon": "rocket_launch",
+            "features": [
+              "Workshops & seminars",
+              "Mentorship sessions",
+              "Business skills training"
+            ],
+            "enquireLabel": "Enquire",
+            "enquireHref": "/contact"
+          },
+          {
+            "category": "Culture",
+            "title": "Culture & Heritage",
+            "description": "Activities that celebrate Malaysian culture and heritage, fostering appreciation for our traditions and arts.",
+            "icon": "palette",
+            "features": [
+              "Cultural events",
+              "Heritage programmes",
+              "Arts & crafts"
+            ],
+            "enquireLabel": "Enquire",
+            "enquireHref": "/contact"
+          },
+          {
+            "category": "Sports",
+            "title": "Sports & Health",
+            "description": "Promoting physical fitness, healthy lifestyles, and teamwork through sports and wellness activities.",
+            "icon": "sports_soccer",
+            "features": [
+              "Sports tournaments",
+              "Health awareness",
+              "Fitness activities"
+            ],
+            "enquireLabel": "Enquire",
+            "enquireHref": "/contact"
+          },
+          {
+            "category": "Community",
+            "title": "Community Development",
+            "description": "Outreach programmes serving both urban and rural communities — building stronger neighbourhoods together.",
+            "icon": "volunteer_activism",
+            "features": [
+              "Urban outreach",
+              "Rural programmes",
+              "Volunteer projects"
+            ],
+            "enquireLabel": "Enquire",
+            "enquireHref": "/contact"
+          },
+          {
+            "category": "Environment",
+            "title": "Environment & Welfare",
+            "description": "Initiatives focused on environmental care, social welfare, and spiritual development for holistic youth growth.",
+            "icon": "eco",
+            "features": [
+              "Environmental campaigns",
+              "Social welfare aid",
+              "Spiritual programmes"
+            ],
+            "enquireLabel": "Enquire",
+            "enquireHref": "/contact"
+          },
+          {
+            "category": "Education",
+            "title": "Education & Life Skills",
+            "description": "Helping youth develop positive attitudes and practical skills to face life's challenges with confidence.",
+            "icon": "menu_book",
+            "features": [
+              "Life skills workshops",
+              "Education support",
+              "Positive values training"
+            ],
+            "enquireLabel": "Enquire",
+            "enquireHref": "/contact"
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "variant": "programs",
+        "heading": "Get Involved in Our Programmes.",
+        "body": "Whether you want to join a programme, volunteer, or partner with BELIAPRO — we'd love to hear from you.",
+        "buttons": [
+          {
+            "label": "Contact Us",
+            "href": "/contact",
+            "style": "black",
+            "icon": ""
+          },
+          {
+            "label": "About BELIAPRO",
+            "href": "/about",
+            "style": "outline-dark",
+            "icon": ""
+          }
+        ]
+      }
+    }
+  ]
+}

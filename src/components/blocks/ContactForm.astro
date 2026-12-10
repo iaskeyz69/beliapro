@@ -1,0 +1,148 @@
+---
+import Reveal from '../Reveal.astro';
+
+interface Props {
+  nameLabel: string;
+  namePlaceholder: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  enquiryLabel: string;
+  enquiryOptions: string[];
+  messageLabel: string;
+  messagePlaceholder: string;
+  submitLabel: string;
+  sendingLabel: string;
+  successMessage: string;
+  errorMessage: string;
+  networkErrorMessage: string;
+  unconfiguredMessage: string;
+  subjectPrefix: string;
+  fromNameFallback: string;
+}
+
+const form = Astro.props;
+const web3formsKey =
+  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ||
+  import.meta.env.WEB3FORMS_ACCESS_KEY ||
+  '';
+---
+
+<section class="min-h-[70vh] md:min-h-screen flex items-center justify-center py-section-gap px-margin-mobile bg-surface-container-lowest">
+  <Reveal>
+    <div class="w-full max-w-2xl">
+      <div class="glass-card p-12 rounded-[40px]" style="backdrop-filter: blur(30px); background: rgba(26, 26, 26, 0.4);">
+        <form id="contact-form" class="space-y-stack-lg">
+          <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+            <div class="space-y-stack-sm">
+              <label class="font-label-caps text-label-caps text-secondary ml-4">{form.nameLabel}</label>
+              <input
+                class="w-full bg-surface-container border border-white/5 rounded-xl px-6 py-4 focus:border-primary-container focus:ring-0 transition-all outline-none text-white font-body-md"
+                placeholder={form.namePlaceholder}
+                type="text"
+                name="name"
+                required
+              />
+            </div>
+            <div class="space-y-stack-sm">
+              <label class="font-label-caps text-label-caps text-secondary ml-4">{form.emailLabel}</label>
+              <input
+                class="w-full bg-surface-container border border-white/5 rounded-xl px-6 py-4 focus:border-primary-container focus:ring-0 transition-all outline-none text-white font-body-md"
+                placeholder={form.emailPlaceholder}
+                type="email"
+                name="email"
+                required
+              />
+            </div>
+          </div>
+          <div class="space-y-stack-sm">
+            <label class="font-label-caps text-label-caps text-secondary ml-4">{form.enquiryLabel}</label>
+            <select
+              class="w-full bg-surface-container border border-white/5 rounded-xl px-6 py-4 focus:border-primary-container focus:ring-0 transition-all outline-none text-white font-body-md appearance-none"
+              name="inquiry"
+            >
+              {form.enquiryOptions.map((option) => <option>{option}</option>)}
+            </select>
+          </div>
+          <div class="space-y-stack-sm">
+            <label class="font-label-caps text-label-caps text-secondary ml-4">{form.messageLabel}</label>
+            <textarea
+              class="w-full bg-surface-container border border-white/5 rounded-xl px-6 py-4 focus:border-primary-container focus:ring-0 transition-all outline-none text-white font-body-md resize-none"
+              placeholder={form.messagePlaceholder}
+              rows="5"
+              name="message"
+              required
+            ></textarea>
+          </div>
+          <button
+            id="contact-submit"
+            class="w-full bg-primary-container text-on-primary py-5 rounded-full font-headline-md text-body-md uppercase tracking-widest font-bold hover:brightness-110 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            type="submit"
+          >
+            {form.submitLabel}
+          </button>
+          <p id="form-status" class="font-body-md text-center min-h-[1.5rem]" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </Reveal>
+</section>
+
+<script define:vars={{ web3formsKey, form }}>
+  function initContactForm() {
+    const formEl = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    const submitBtn = document.getElementById('contact-submit');
+
+    if (!formEl || !status || !submitBtn) return;
+
+    const onSubmit = async (event) => {
+      event.preventDefault();
+
+      if (!web3formsKey) {
+        status.textContent = form.unconfiguredMessage;
+        status.className = 'font-body-md text-center min-h-[1.5rem] text-red-400';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = form.sendingLabel;
+      status.textContent = '';
+      status.className = 'font-body-md text-center min-h-[1.5rem]';
+
+      const formData = new FormData(formEl);
+      formData.append('access_key', web3formsKey);
+      formData.append('subject', `${form.subjectPrefix} ${formData.get('inquiry')}`.trim());
+      formData.append('from_name', String(formData.get('name') ?? form.fromNameFallback));
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData,
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          status.textContent = form.successMessage;
+          status.className = 'font-body-md text-center min-h-[1.5rem] text-primary-container';
+          formEl.reset();
+        } else {
+          status.textContent = result.message || form.errorMessage;
+          status.className = 'font-body-md text-center min-h-[1.5rem] text-red-400';
+        }
+      } catch {
+        status.textContent = form.networkErrorMessage;
+        status.className = 'font-body-md text-center min-h-[1.5rem] text-red-400';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = form.submitLabel;
+      }
+    };
+
+    formEl.removeEventListener('submit', onSubmit);
+    formEl.addEventListener('submit', onSubmit);
+  }
+
+  initContactForm();
+  document.addEventListener('astro:page-load', initContactForm);
+</script>

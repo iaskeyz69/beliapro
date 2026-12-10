@@ -1,0 +1,125 @@
+{
+  "title": "Home",
+  "published": true,
+  "frame": "plain",
+  "seoTitle": "BELIAPRO | Kelab Belia Progresif Datuk Keramat",
+  "seoDescription": "Kelab Belia Progresif Datuk Keramat (BELIAPRO) — a Malaysian youth organization in Kuala Lumpur dedicated to developing and empowering young people.",
+  "ogImage": "/images/home.png",
+  "sections": [
+    {
+      "discriminant": "hero",
+      "value": {
+        "eyebrow": "Kelab Belia Progresif Datuk Keramat",
+        "italic": "Membina Generasi Muda Berintegriti",
+        "heading": "Empowering Malaysian Youth.",
+        "body": "BELIAPRO is a Malaysian youth organization based in Kuala Lumpur, dedicated to the development and empowerment of young people through character building, national loyalty, and the principles of Rukun Negara.",
+        "buttons": [
+          {
+            "label": "Join BELIAPRO",
+            "href": "/contact",
+            "style": "yellow",
+            "icon": ""
+          },
+          {
+            "label": "Learn About Us",
+            "href": "/about",
+            "style": "outline",
+            "icon": "info"
+          }
+        ],
+        "scrollLabel": "Scroll to Discover"
+      }
+    },
+    {
+      "discriminant": "imageText",
+      "value": {
+        "image": {
+          "discriminant": "url",
+          "value": "https://lh3.googleusercontent.com/aida-public/AB6AXuCWzT-jUWf0Xqfzr25nFSQuLdOy67HclfJSxdpVLXlLMckNGXRN5gfggsF0mVQ17g710fpXH5Hq8e7uR8l1zxZaC8_HLuqEYUHaRljMMRULEb0Evd-3aOZRB2B_QRrjtb9W9Lw2SJLiBM-D1LDgjR5vkP7iAZywclzxn6NYjtcNSph8Acm0M1yjoel0eMRqt_PVZs4ZpzFZz9nWzakCaw2baeNS50MK4S9VBIzr3J6xBUXIa0LtFwHAonOKT-PMbEPH1atO288V68KQ"
+        },
+        "imageAlt": "Malaysian youth leaders in Kuala Lumpur",
+        "imageEyebrow": "OUR MISSION",
+        "imageTitle": "Building Tomorrow's Leaders",
+        "eyebrow": "WHO WE ARE",
+        "heading": "A Club for Progressive Youth.",
+        "body": "Kelab Belia Progresif Datuk Keramat, known as BELIAPRO, is committed to building youth character and increasing national loyalty. We guide young people to become responsible, capable citizens who contribute positively to their communities and nation.",
+        "linkLabel": "Our story & objectives",
+        "linkHref": "/about",
+        "imagePosition": "left"
+      }
+    },
+    {
+      "discriminant": "featureGrid",
+      "value": {
+        "variant": "objectives",
+        "eyebrow": "CORE OBJECTIVES",
+        "heading": "What We Stand For.",
+        "intro": "Our mission is rooted in the principles of Rukun Negara — guiding youth toward character, community, and national progress.",
+        "items": [
+          {
+            "icon": "psychology",
+            "title": "Character & Awareness",
+            "description": "Raising awareness regarding negative values and influences among Malaysian youth."
+          },
+          {
+            "icon": "diversity_3",
+            "title": "Youth Involvement",
+            "description": "Promoting active participation in culture, environment, sports, health, spirituality, and social welfare."
+          },
+          {
+            "icon": "location_city",
+            "title": "Community Development",
+            "description": "Providing opportunities for community programmes in both urban and rural areas."
+          },
+          {
+            "icon": "school",
+            "title": "Skills & Leadership",
+            "description": "Offering training in leadership, skills, and entrepreneurship for young people."
+          },
+          {
+            "icon": "self_improvement",
+            "title": "Life Skills & Education",
+            "description": "Helping youth develop positive attitudes to face life's challenges through education and life skills."
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "stats",
+      "value": {
+        "eyebrow": "AT A GLANCE",
+        "heading": "BELIAPRO in Numbers.",
+        "items": [
+          {
+            "value": "2026",
+            "label": "Year Founded"
+          },
+          {
+            "value": "5",
+            "label": "Executive Committee"
+          },
+          {
+            "value": "6",
+            "label": "Programme Areas"
+          }
+        ]
+      }
+    },
+    {
+      "discriminant": "cta",
+      "value": {
+        "variant": "home",
+        "heading": "Ready to make a difference?",
+        "body": "Join BELIAPRO and be part of a community that develops leadership, skills, and positive values for a better Malaysia.",
+        "buttons": [
+          {
+            "label": "Become a Member",
+            "href": "/contact",
+            "style": "white",
+            "icon": ""
+          }
+        ]
+      }
+    }
+  ]
+}

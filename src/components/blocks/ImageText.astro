@@ -1,0 +1,57 @@
+---
+import Reveal from '../Reveal.astro';
+import { inlineHtml, resolveImage } from '../../lib/format';
+
+interface Props {
+  image: { discriminant: 'url' | 'upload'; value: string | null };
+  imageAlt: string;
+  imageEyebrow: string;
+  imageTitle: string;
+  eyebrow: string;
+  heading: string;
+  body: string;
+  linkLabel: string;
+  linkHref: string;
+  imagePosition: string;
+}
+
+const props = Astro.props;
+const src = resolveImage(props.image);
+const imageFirst = props.imagePosition !== 'right';
+---
+
+<section class="min-h-[70vh] md:min-h-screen flex items-center justify-center py-section-gap px-8">
+  <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+    <Reveal class={imageFirst ? 'order-2 lg:order-1' : 'order-2'}>
+      <div class="glass-card rounded-[20px] overflow-hidden aspect-[4/5] relative group">
+        {src && (
+          <img
+            class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
+            alt={props.imageAlt}
+            src={src}
+          />
+        )}
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
+        <div class="absolute bottom-8 left-8">
+          {props.imageEyebrow && <p class="font-label-caps text-white/60 mb-2">{props.imageEyebrow}</p>}
+          {props.imageTitle && <h3 class="text-headline-md-responsive text-white">{props.imageTitle}</h3>}
+        </div>
+      </div>
+    </Reveal>
+    <Reveal delay={150} class:list={[imageFirst ? 'order-1 lg:order-2' : 'order-1', 'space-y-8']}>
+      {props.eyebrow && <span class="font-label-caps text-primary-container tracking-[0.2em]">{props.eyebrow}</span>}
+      <h2 class="text-headline-responsive text-white leading-tight">{props.heading}</h2>
+      {props.body && <p class="font-body-lg text-secondary" set:html={inlineHtml(props.body)} />}
+      {
+        props.linkLabel && (
+          <div class="pt-8">
+            <a class="inline-flex items-center gap-2 text-white font-bold group" href={props.linkHref}>
+              {props.linkLabel}
+              <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+            </a>
+          </div>
+        )
+      }
+    </Reveal>
+  </div>
+</section>

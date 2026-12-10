@@ -1,0 +1,36 @@
+---
+import Reveal from '../Reveal.astro';
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  items: { value: string; label: string }[];
+}
+
+const { eyebrow, heading, items } = Astro.props;
+---
+
+<section class="py-section-gap px-8 bg-black">
+  <div class="max-w-5xl mx-auto">
+    <Reveal>
+      <div class="text-center mb-16">
+        {eyebrow && <span class="font-label-caps text-primary-container tracking-[0.2em] mb-4 block">{eyebrow}</span>}
+        <h2 class="text-headline-responsive text-white">{heading}</h2>
+      </div>
+    </Reveal>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8">
+      {
+        items.map((stat, i) => (
+          <Reveal delay={i * 120}>
+            <div class="glass-card px-6 py-10 md:px-8 md:py-12 rounded-[20px] text-center hover:border-primary-container/50 transition-colors flex flex-col items-center justify-center min-h-[160px]">
+              <span class="text-stat-value text-primary-container mb-4">{stat.value}</span>
+              <span class="font-label-caps text-secondary uppercase tracking-widest text-[10px] md:text-xs leading-relaxed">
+                {stat.label}
+              </span>
+            </div>
+          </Reveal>
+        ))
+      }
+    </div>
+  </div>
+</section>

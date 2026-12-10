@@ -1,0 +1,34 @@
+{
+  "title": "News",
+  "published": true,
+  "frame": "news",
+  "seoTitle": "News & Media | BELIAPRO",
+  "seoDescription": "Latest news, updates, and activities from Kelab Belia Progresif Datuk Keramat (BELIAPRO).",
+  "ogImage": "/images/news.png",
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "variant": "news",
+        "eyebrow": "News & Updates",
+        "badge": "",
+        "heading": "BELIAPRO News.",
+        "body": "Stay updated on our programmes, community activities, and youth development initiatives across Kuala Lumpur.",
+        "image": {
+          "discriminant": "url",
+          "value": ""
+        },
+        "imageAlt": ""
+      }
+    },
+    {
+      "discriminant": "newsList",
+      "value": {
+        "featuredLabel": "FEATURED",
+        "archiveLabel": "View Archive",
+        "archiveHref": "/news",
+        "emptyMessage": "News and updates will appear here."
+      }
+    }
+  ]
+}

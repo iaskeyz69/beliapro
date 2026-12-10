@@ -1,0 +1,116 @@
+---
+import Reveal from '../Reveal.astro';
+import { inlineHtml } from '../../lib/format';
+
+interface Item {
+  category: string;
+  title: string;
+  description: string;
+  icon: string;
+  features: string[];
+  enquireLabel: string;
+  enquireHref: string;
+}
+
+interface Props {
+  allLabel: string;
+  categories: string[];
+  items: Item[];
+}
+
+const { allLabel, categories, items } = Astro.props;
+---
+
+<section class="max-w-7xl mx-auto px-8 mb-16">
+  <Reveal>
+    <div id="program-filters" class="flex flex-wrap gap-4">
+      {
+        categories.map((cat, i) => (
+          <button
+            type="button"
+            data-filter={cat}
+            data-all={allLabel}
+            class:list={[
+              'filter-btn px-8 py-3 rounded-full font-label-caps uppercase transition-colors',
+              i === 0
+                ? 'bg-primary-container text-on-primary'
+                : 'bg-surface-container-high text-on-surface hover:bg-surface-variant',
+            ]}
+          >
+            {cat}
+          </button>
+        ))
+      }
+    </div>
+  </Reveal>
+</section>
+
+<section class="max-w-7xl mx-auto px-8">
+  <div id="program-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {
+      items.map((program, i) => (
+        <Reveal delay={i * 80}>
+          <div
+            data-category={program.category}
+            class="program-card bg-[#1A1A1A] rounded-[40px] p-10 border border-white/10 flex flex-col justify-between min-h-[420px] hover:border-primary-container/30 transition-colors h-full"
+          >
+            <div>
+              <div class="w-16 h-16 bg-primary-container rounded-2xl flex items-center justify-center mb-8">
+                <span class="material-symbols-outlined text-on-primary text-3xl">{program.icon}</span>
+              </div>
+              <span class="font-label-caps text-secondary mb-2 block uppercase">{program.category}</span>
+              <h3 class="text-headline-md-responsive text-white mb-4">{program.title}</h3>
+              <p class="font-body-md text-secondary mb-6" set:html={inlineHtml(program.description)} />
+              <ul class="space-y-3">
+                {program.features.map((feature) => (
+                  <li class="flex items-center gap-3 text-on-surface">
+                    <span class="material-symbols-outlined text-primary-container text-sm">check_circle</span>
+                    <span class="font-body-md">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="pt-8 mt-auto border-t border-white/5">
+              <a
+                href={program.enquireHref}
+                class="block w-full text-center bg-white/5 text-white border border-white/10 px-6 py-4 rounded-full font-label-caps uppercase hover:bg-white/10 transition-colors"
+              >
+                {program.enquireLabel}
+              </a>
+            </div>
+          </div>
+        </Reveal>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  function initProgramFilters() {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.program-card');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        const allLabel = btn.getAttribute('data-all') || 'All Programmes';
+
+        buttons.forEach((b) => {
+          b.classList.remove('bg-primary-container', 'text-on-primary');
+          b.classList.add('bg-surface-container-high', 'text-on-surface');
+        });
+        btn.classList.remove('bg-surface-container-high', 'text-on-surface');
+        btn.classList.add('bg-primary-container', 'text-on-primary');
+
+        cards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          const show = filter === allLabel || category === filter;
+          card.classList.toggle('program-card-hidden', !show);
+        });
+      });
+    });
+  }
+
+  initProgramFilters();
+  document.addEventListener('astro:page-load', initProgramFilters);
+</script>

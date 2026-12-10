@@ -1,28 +1,35 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
+import { getSettings } from '../../lib/content';
+import { imageSrc } from '../../lib/format';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+  return posts
+    .filter((post) => !post.data.draft)
+    .map((post) => ({
+      params: { slug: post.id },
+      props: { post },
+    }));
 }
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const settings = await getSettings();
+const image = imageSrc(post.data.cover || post.data.image);
+const description = post.data.seoDescription || post.data.excerpt;
 
 function formatDate(date: Date) {
-  return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  return date.toLocaleDateString(settings.dateLocale || 'en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+  });
 }
 ---
 
-<Layout
-  title={`${post.data.title} | BeliaPro`}
-  description={post.data.excerpt}
-  image={post.data.image}
->
+<Layout title={`${post.data.title} ${settings.articleTitleSuffix}`} description={description} image={image}>
   <main class="pt-32 pb-section-gap">
     <article class="max-w-4xl mx-auto px-margin-mobile md:px-8">
       <header class="mb-16">
@@ -42,7 +49,7 @@ function formatDate(date: Date) {
         <img
           class="w-full h-full object-cover"
           alt={post.data.title}
-          src={post.data.image}
+          src={image}
         />
       </div>
 
@@ -57,11 +64,11 @@ function formatDate(date: Date) {
 
       <div class="mt-section-gap pt-12 border-t border-white/10">
         <a
-          href="/news"
+          href={settings.articleBackHref}
           class="inline-flex items-center gap-2 text-white font-bold group hover:text-primary-container transition-colors"
         >
           <span class="material-symbols-outlined group-hover:-translate-x-2 transition-transform">arrow_back</span>
-          Back to News & Media
+          {settings.articleBackLabel}
         </a>
       </div>
     </article>

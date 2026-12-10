@@ -1,5 +1,9 @@
 # build output
 dist/
+.vercel/
+
+# local browser snapshots
+.playwright-mcp/
 # generated types
 .astro/
 

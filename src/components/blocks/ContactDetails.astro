@@ -1,0 +1,109 @@
+---
+import Reveal from '../Reveal.astro';
+import { getSettings } from '../../lib/content';
+
+interface Props {
+  locationLabel: string;
+  locationTitle: string;
+  mapsLinkLabel: string;
+  mapsAriaLabel: string;
+  mapFrameTitle: string;
+  addressHeading: string;
+  addressLines: string[];
+  mapsQuery: string;
+  socialHeading: string;
+  emailLabel: string;
+  email: string;
+  phoneLabel: string;
+  phone: string;
+}
+
+const props = Astro.props;
+const settings = await getSettings();
+const mapsQuery = encodeURIComponent(props.mapsQuery);
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+const mapsEmbedUrl = `https://maps.google.com/maps?q=${mapsQuery}&hl=en&z=15&output=embed`;
+---
+
+<section class="min-h-[70vh] md:min-h-screen flex items-center justify-center py-section-gap px-margin-mobile">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter max-w-7xl w-full">
+    <Reveal>
+      <a
+        href={mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="relative block overflow-hidden rounded-[40px] aspect-square md:aspect-video glass-card group hover:border-primary-container/30 transition-colors"
+        aria-label={props.mapsAriaLabel}
+      >
+        <iframe
+          title={props.mapFrameTitle}
+          src={mapsEmbedUrl}
+          class="absolute inset-0 w-full h-full border-0 pointer-events-none grayscale-[30%] group-hover:grayscale-0 transition-all duration-500"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="absolute bottom-10 left-10 right-10">
+          <span class="font-label-caps text-label-caps text-primary-container block mb-2">{props.locationLabel}</span>
+          <h3 class="text-headline-md-responsive text-white">{props.locationTitle}</h3>
+          <p class="font-body-md text-white/60 mt-2 flex items-center gap-2 group-hover:text-primary-container transition-colors">
+            <span class="material-symbols-outlined text-lg">location_on</span>
+            {props.mapsLinkLabel}
+          </p>
+        </div>
+      </a>
+    </Reveal>
+    <Reveal delay={150} class="flex flex-col justify-center gap-stack-lg pl-0 md:pl-12">
+      <div class="space-y-stack-sm">
+        <span class="font-label-caps text-label-caps text-secondary">{props.addressHeading}</span>
+        <p class="text-headline-md-responsive text-white leading-tight">
+          {
+            props.addressLines.map((line, i) => (
+              <>
+                {line}
+                {i < props.addressLines.length - 1 && <br />}
+              </>
+            ))
+          }
+        </p>
+      </div>
+      {
+        props.email && (
+          <div class="space-y-stack-sm">
+            {props.emailLabel && <span class="font-label-caps text-label-caps text-secondary">{props.emailLabel}</span>}
+            <a class="font-body-lg text-white hover:text-primary-container transition-colors" href={`mailto:${props.email}`}>
+              {props.email}
+            </a>
+          </div>
+        )
+      }
+      {
+        props.phone && (
+          <div class="space-y-stack-sm">
+            {props.phoneLabel && <span class="font-label-caps text-label-caps text-secondary">{props.phoneLabel}</span>}
+            <a class="font-body-lg text-white hover:text-primary-container transition-colors" href={`tel:${props.phone}`}>
+              {props.phone}
+            </a>
+          </div>
+        )
+      }
+      <div class="h-px w-24 bg-white/10"></div>
+      <div class="flex flex-col gap-stack-md">
+        <span class="font-label-caps text-label-caps text-secondary">{props.socialHeading}</span>
+        <div class="flex flex-wrap gap-8">
+          {
+            settings.socialLinks.map((social) => (
+              <a
+                class="font-body-lg text-body-lg text-white hover:text-primary-container transition-colors flex items-center gap-2"
+                href={social.href}
+              >
+                {social.icon && <span class="material-symbols-outlined">{social.icon}</span>}
+                {social.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </Reveal>
+  </div>
+</section>

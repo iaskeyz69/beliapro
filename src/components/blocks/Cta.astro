@@ -1,0 +1,94 @@
+---
+import Reveal from '../Reveal.astro';
+import { inlineHtml } from '../../lib/format';
+
+interface Button {
+  label: string;
+  href: string;
+  style: string;
+  icon: string;
+}
+
+interface Props {
+  variant: string;
+  heading: string;
+  body: string;
+  buttons: Button[];
+}
+
+const { variant, heading, body, buttons } = Astro.props;
+
+function classes(style: string, section: string) {
+  if (section === 'programs') {
+    if (style === 'outline' || style === 'outline-dark') {
+      return 'border-2 border-black/20 text-on-primary px-12 py-5 rounded-full font-label-caps uppercase tracking-widest hover:bg-black/5 transition-colors';
+    }
+    return 'bg-black text-white px-12 py-5 rounded-full font-label-caps uppercase tracking-widest hover:scale-105 transition-transform';
+  }
+  if (section === 'about') {
+    return 'inline-block bg-black text-white px-12 py-4 rounded-full font-bold text-lg hover:scale-105 active:scale-95 transition-all shadow-2xl';
+  }
+  if (style === 'outline') {
+    return 'inline-block border border-white/20 text-white px-12 py-6 rounded-full font-black text-xl hover:bg-white/10 transition-all';
+  }
+  if (style === 'yellow') {
+    return 'inline-block bg-primary-container text-on-primary px-12 py-6 rounded-full font-black text-xl hover:brightness-110 transition-all';
+  }
+  return 'inline-block bg-white text-black px-12 py-6 rounded-full font-black text-xl hover:bg-primary-container transition-all';
+}
+---
+
+{
+  variant === 'about' ? (
+    <section class="py-section-gap px-8 text-center bg-primary-container">
+      <Reveal>
+        <div class="max-w-4xl mx-auto py-24">
+          <h2 class="text-headline-responsive text-on-primary mb-stack-lg">{heading}</h2>
+          {body && (
+            <p class="font-body-lg text-body-lg text-on-primary/80 mb-stack-lg max-w-xl mx-auto" set:html={inlineHtml(body)} />
+          )}
+          {buttons.map((button) => (
+            <a href={button.href} class={classes(button.style, 'about')}>
+              {button.label}
+            </a>
+          ))}
+        </div>
+      </Reveal>
+    </section>
+  ) : variant === 'programs' ? (
+    <section class="max-w-7xl mx-auto px-8 mt-section-gap">
+      <Reveal>
+        <div class="bg-primary-container rounded-[40px] p-16 md:p-24 text-center">
+          <h2 class="text-headline-responsive text-on-primary mb-8">{heading}</h2>
+          {body && (
+            <p class="font-body-lg text-on-primary/80 max-w-2xl mx-auto mb-12" set:html={inlineHtml(body)} />
+          )}
+          <div class="flex flex-col md:flex-row gap-6 justify-center">
+            {buttons.map((button) => (
+              <a href={button.href} class={classes(button.style, 'programs')}>
+                {button.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  ) : (
+    <section class="py-section-gap px-8 text-center relative overflow-hidden">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary-container/5 blur-[120px] rounded-full" />
+      <Reveal>
+        <div class="max-w-4xl mx-auto relative z-10">
+          <h2 class="text-headline-responsive text-white mb-8">{heading}</h2>
+          {body && (
+            <p class="font-body-lg text-secondary mb-12 max-w-xl mx-auto" set:html={inlineHtml(body)} />
+          )}
+          {buttons.map((button) => (
+            <a href={button.href} class={classes(button.style, 'home')}>
+              {button.label}
+            </a>
+          ))}
+        </div>
+      </Reveal>
+    </section>
+  )
+}
