@@ -18,7 +18,7 @@
       "href": "/about"
     },
     {
-      "label": "Programs (t)",
+      "label": "Programs",
       "href": "/programs"
     },
     {
@@ -32,10 +32,6 @@
     {
       "label": "Test",
       "href": "/test"
-    },
-    {
-      "label": "Test Page",
-      "href": "/test-page"
     }
   ],
   "footerBlurb": "Kelab Belia Progresif Datuk Keramat — building youth character and national loyalty through the principles of Rukun Negara.",
