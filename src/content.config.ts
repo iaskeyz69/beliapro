@@ -7,8 +7,11 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
-    category: z.string(),
-    excerpt: z.string(),
+    // Keystatic serializes an empty text field as undefined and then drops
+    // the key. A post saved with category or excerpt left blank has neither
+    // key, so missing values become empty strings instead of failing the build.
+    category: z.string().optional().default(''),
+    excerpt: z.string().optional().default(''),
     image: z.string().optional().default(''),
     cover: z.string().optional(),
     featured: z.boolean().optional().default(false),

@@ -70,9 +70,13 @@ function cover(post: (typeof posts)[number]) {
             <h2 class="text-xl md:text-headline-responsive text-white mb-2 md:mb-4 leading-tight line-clamp-2 md:line-clamp-3">
               {featuredPost.data.title}
             </h2>
-            <p class="font-body-md md:font-body-lg text-white/70 line-clamp-2 max-w-2xl hidden sm:block">
-              {featuredPost.data.excerpt}
-            </p>
+            {
+              featuredPost.data.excerpt && (
+                <p class="font-body-md md:font-body-lg text-white/70 line-clamp-2 max-w-2xl hidden sm:block">
+                  {featuredPost.data.excerpt}
+                </p>
+              )
+            }
           </div>
         </a>
       </section>
@@ -94,12 +98,14 @@ function cover(post: (typeof posts)[number]) {
           </a>
           <div class="space-y-4">
             <span class="text-white/40 font-label-caps text-xs uppercase tracking-widest">
-              {post.data.category} / {formatShortDate(post.data.date)}
+              {post.data.category
+                ? `${post.data.category} / ${formatShortDate(post.data.date)}`
+                : formatShortDate(post.data.date)}
             </span>
             <h3 class="text-headline-md-responsive text-white group-hover:text-primary-container transition-colors">
               <a href={`/news/${post.id}`}>{post.data.title}</a>
             </h3>
-            <p class="font-body-md text-white/60">{post.data.excerpt}</p>
+            {post.data.excerpt && <p class="font-body-md text-white/60">{post.data.excerpt}</p>}
           </div>
         </article>
       </Reveal>
