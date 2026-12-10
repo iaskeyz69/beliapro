@@ -1,0 +1,43 @@
+---
+import Reveal from '../Reveal.astro';
+import { inlineHtml, resolveImage } from '../../lib/format';
+
+interface ImageItem {
+  image: { discriminant: 'url' | 'upload'; value: string | null };
+  alt: string;
+  caption: string;
+}
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  images: ImageItem[];
+}
+
+const { eyebrow, heading, intro, images } = Astro.props;
+---
+
+<section class="py-section-gap px-8">
+  <div class="max-w-7xl mx-auto">
+    <Reveal>
+      <div class="text-center mb-16">
+        {eyebrow && <span class="font-label-caps text-primary-container tracking-[0.2em] mb-4 block">{eyebrow}</span>}
+        {heading && <h2 class="text-headline-responsive text-white">{heading}</h2>}
+        {intro && <p class="font-body-lg text-secondary max-w-2xl mx-auto mt-6" set:html={inlineHtml(intro)} />}
+      </div>
+    </Reveal>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {
+        images.map((item, i) => (
+          <Reveal delay={i * 80}>
+            <figure class="glass-card rounded-[20px] overflow-hidden h-full">
+              <img class="w-full aspect-[4/3] object-cover" alt={item.alt} src={resolveImage(item.image)} />
+              {item.caption && <figcaption class="p-6 font-body-md text-secondary">{item.caption}</figcaption>}
+            </figure>
+          </Reveal>
+        ))
+      }
+    </div>
+  </div>
+</section>

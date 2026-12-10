@@ -1,0 +1,27 @@
+---
+import Reveal from '../Reveal.astro';
+import AttachmentList from '../AttachmentList.astro';
+import { inlineHtml } from '../../lib/format';
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  files: { label: string; file: string | null }[];
+}
+
+const { eyebrow, heading, intro, files } = Astro.props;
+---
+
+<section class="py-section-gap px-8">
+  <div class="max-w-4xl mx-auto">
+    <Reveal>
+      <div class="mb-10">
+        {eyebrow && <span class="font-label-caps text-primary-container tracking-[0.2em] mb-4 block">{eyebrow}</span>}
+        {heading && <h2 class="text-headline-responsive text-white">{heading}</h2>}
+        {intro && <p class="font-body-lg text-secondary mt-6" set:html={inlineHtml(intro)} />}
+      </div>
+      <AttachmentList heading="" items={files} class="mt-2" />
+    </Reveal>
+  </div>
+</section>

@@ -1,12 +1,14 @@
 ---
-const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About Us' },
-  { href: '/programs', label: 'Programs' },
-  { href: '/news', label: 'News & Media' },
-  { href: '/contact', label: 'Contact' },
-];
+import type { Settings } from '../lib/content';
+import { imageSrc } from '../lib/format';
 
+interface Props {
+  settings: Settings;
+}
+
+const { settings } = Astro.props;
+const logo = imageSrc(settings.logo || '/images/BELIAPRO_logo_transparent.png');
+const navLinks = settings.navigation;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 function isActive(href: string) {
@@ -22,8 +24,8 @@ function isActive(href: string) {
   >
     <a href="/" class="flex items-center z-50 shrink-0">
       <img
-        src="/images/BELIAPRO_logo_transparent.png"
-        alt="BELIAPRO"
+        src={logo}
+        alt={settings.logoAlt}
         class="h-8 md:h-9 w-auto"
         width="140"
         height="36"
@@ -50,10 +52,10 @@ function isActive(href: string) {
 
     <div class="flex items-center gap-3 z-50">
       <a
-        href="/contact"
+        href={settings.headerCtaHref}
         class="hidden sm:inline-block bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-bold scale-95 active:scale-90 transition-transform"
       >
-        Join Us
+        {settings.headerCtaLabel}
       </a>
 
       <button
@@ -87,10 +89,10 @@ function isActive(href: string) {
         ))
       }
       <a
-        href="/contact"
+        href={settings.headerCtaHref}
         class="mt-2 bg-primary-container text-on-primary-container px-6 py-3 rounded-full font-bold text-center"
       >
-        Join Us
+        {settings.headerCtaLabel}
       </a>
     </div>
   </div>

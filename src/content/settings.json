@@ -1,0 +1,119 @@
+{
+  "siteName": "BELIAPRO",
+  "siteUrl": "https://beliapro.org",
+  "tagline": "Membina Generasi Muda Berintegriti",
+  "defaultDescription": "Kelab Belia Progresif Datuk Keramat (BELIAPRO) — a Malaysian youth organization in Kuala Lumpur dedicated to developing and empowering young people.",
+  "defaultOgImage": "/images/home.png",
+  "logo": "/images/BELIAPRO_logo_transparent.png",
+  "logoAlt": "BELIAPRO",
+  "headerCtaLabel": "Join Us",
+  "headerCtaHref": "/contact",
+  "navigation": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "About Us",
+      "href": "/about"
+    },
+    {
+      "label": "Programs",
+      "href": "/programs"
+    },
+    {
+      "label": "News & Media",
+      "href": "/news"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact"
+    }
+  ],
+  "footerBlurb": "Kelab Belia Progresif Datuk Keramat — building youth character and national loyalty through the principles of Rukun Negara.",
+  "footerAddress": "Al-Madrasatul Ittifaqiyah, Jalan Keramat Hujung\nKampung Datuk Keramat, 54000 Kuala Lumpur",
+  "footerColumns": [
+    {
+      "title": "Navigation",
+      "source": "links",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "About Us",
+          "href": "/about"
+        },
+        {
+          "label": "Programs",
+          "href": "/programs"
+        },
+        {
+          "label": "News & Media",
+          "href": "/news"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "source": "links",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "#"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "#"
+        },
+        {
+          "label": "Cookie Settings",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "title": "Social",
+      "source": "social",
+      "links": []
+    },
+    {
+      "title": "Connect",
+      "source": "links",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact"
+        },
+        {
+          "label": "Join Us",
+          "href": "/contact"
+        }
+      ]
+    }
+  ],
+  "copyright": "© 2026 Kelab Belia Progresif Datuk Keramat. All rights reserved.",
+  "footerTagline": "Membina Generasi Muda Berintegriti",
+  "socialLinks": [
+    {
+      "label": "Instagram",
+      "href": "#",
+      "icon": "alternate_email"
+    },
+    {
+      "label": "Facebook",
+      "href": "#",
+      "icon": "terminal"
+    },
+    {
+      "label": "TikTok",
+      "href": "#",
+      "icon": "work"
+    }
+  ],
+  "dateLocale": "en-US",
+  "articleTitleSuffix": "| BeliaPro",
+  "articleBackLabel": "Back to News & Media",
+  "articleBackHref": "/news"
+}

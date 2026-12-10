@@ -22,7 +22,17 @@ if (build.status !== 0) {
   process.exit(1);
 }
 
-const html = readFileSync('dist/contact/index.html', 'utf8');
+const html = readFileSync(
+  ['dist/client/contact/index.html', 'dist/contact/index.html'].find((path) => {
+    try {
+      readFileSync(path);
+      return true;
+    } catch {
+      return false;
+    }
+  }) ?? 'dist/client/contact/index.html',
+  'utf8',
+);
 const match = html.match(/const web3formsKey = "([^"]*)"/);
 
 if (!match) {

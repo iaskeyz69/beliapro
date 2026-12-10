@@ -1,0 +1,36 @@
+---
+import Reveal from '../Reveal.astro';
+import { inlineHtml } from '../../lib/format';
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  items: { number: string; title: string; subtitle: string }[];
+}
+
+const { eyebrow, heading, intro, items } = Astro.props;
+---
+
+<section class="py-section-gap px-8">
+  <Reveal>
+    <div class="max-w-4xl mx-auto mb-section-gap text-center">
+      {eyebrow && <span class="font-label-caps text-primary-container tracking-[0.2em] mb-4 block">{eyebrow}</span>}
+      <h2 class="text-headline-responsive text-white mb-6">{heading}</h2>
+      {intro && <p class="font-body-lg text-secondary" set:html={inlineHtml(intro)} />}
+    </div>
+  </Reveal>
+  <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {
+      items.map((item, i) => (
+        <Reveal delay={i * 80}>
+          <div class="glass-card p-8 rounded-[20px] hover:border-primary-container/30 transition-colors h-full">
+            <span class="font-display-responsive text-primary-container/30 text-4xl block mb-4">{item.number}</span>
+            <h3 class="font-headline-md text-white mb-2">{item.title}</h3>
+            <p class="font-body-md text-secondary">{item.subtitle}</p>
+          </div>
+        </Reveal>
+      ))
+    }
+  </div>
+</section>

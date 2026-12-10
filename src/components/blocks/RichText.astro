@@ -1,0 +1,47 @@
+---
+import Reveal from '../Reveal.astro';
+import { inlineHtml } from '../../lib/format';
+
+interface Props {
+  variant: string;
+  eyebrow: string;
+  heading: string;
+  body: string;
+  showDivider: boolean;
+}
+
+const { variant, eyebrow, heading, body, showDivider } = Astro.props;
+---
+
+{
+  variant === 'mission' ? (
+    <section class="py-section-gap px-margin-mobile">
+      <Reveal>
+        <div class="max-w-4xl mx-auto text-center space-y-stack-lg">
+          {heading && <h2 class="text-headline-responsive text-white">{heading}</h2>}
+          {body && (
+            <p class="font-body-lg text-body-lg text-secondary max-w-2xl mx-auto" set:html={inlineHtml(body)} />
+          )}
+          {showDivider && (
+            <div class="pt-stack-lg">
+              <div class="h-px w-24 bg-primary-container mx-auto" />
+            </div>
+          )}
+        </div>
+      </Reveal>
+    </section>
+  ) : (
+    <section class="py-section-gap px-8">
+      <Reveal>
+        <div class:list={['max-w-4xl', variant === 'center' ? 'mx-auto text-center' : '']}>
+          {eyebrow && (
+            <span class="font-label-caps text-primary-container tracking-[0.2em] mb-4 block">{eyebrow}</span>
+          )}
+          {heading && <h2 class="text-headline-responsive text-white mb-6">{heading}</h2>}
+          {body && <p class="font-body-lg text-secondary" set:html={inlineHtml(body)} />}
+          {showDivider && <div class="h-px w-24 bg-primary-container mt-10" />}
+        </div>
+      </Reveal>
+    </section>
+  )
+}

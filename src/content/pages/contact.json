@@ -1,0 +1,76 @@
+{
+  "title": "Contact",
+  "published": true,
+  "frame": "plain",
+  "seoTitle": "Contact | BELIAPRO",
+  "seoDescription": "Get in touch with Kelab Belia Progresif Datuk Keramat — join our youth programmes or enquire about membership.",
+  "ogImage": "/images/contact.png",
+  "sections": [
+    {
+      "discriminant": "pageHeader",
+      "value": {
+        "variant": "contact",
+        "eyebrow": "GET IN TOUCH",
+        "badge": "",
+        "heading": "Contact Us.",
+        "body": "Interested in joining BELIAPRO or learning more about our programmes? Reach out to the Executive Committee — we'd love to hear from you.",
+        "image": {
+          "discriminant": "url",
+          "value": ""
+        },
+        "imageAlt": ""
+      }
+    },
+    {
+      "discriminant": "contactForm",
+      "value": {
+        "nameLabel": "FULL NAME",
+        "namePlaceholder": "Your name",
+        "emailLabel": "EMAIL ADDRESS",
+        "emailPlaceholder": "you@email.com",
+        "enquiryLabel": "ENQUIRY TYPE",
+        "enquiryOptions": [
+          "Membership Application",
+          "Programme Enquiry",
+          "Volunteer / Partnership",
+          "Media & Press",
+          "General Enquiry"
+        ],
+        "messageLabel": "YOUR MESSAGE",
+        "messagePlaceholder": "Tell us how we can help...",
+        "submitLabel": "Send Message",
+        "sendingLabel": "Sending...",
+        "successMessage": "Message sent! We will get back to you soon.",
+        "errorMessage": "Something went wrong. Please try again.",
+        "networkErrorMessage": "Network error. Please try again later.",
+        "unconfiguredMessage": "Contact form is not configured yet. Please try again later.",
+        "subjectPrefix": "BELIAPRO Enquiry:",
+        "fromNameFallback": "BELIAPRO Website"
+      }
+    },
+    {
+      "discriminant": "contactDetails",
+      "value": {
+        "locationLabel": "LOCATION",
+        "locationTitle": "Kampung Datuk Keramat, KL",
+        "mapsLinkLabel": "Open in Google Maps",
+        "mapsAriaLabel": "Open BELIAPRO location in Google Maps",
+        "mapFrameTitle": "BELIAPRO location map",
+        "addressHeading": "CLUB ADDRESS",
+        "addressLines": [
+          "Kelab Belia Progresif Datuk Keramat",
+          "Al-Madrasatul Ittifaqiyah",
+          "Jalan Keramat Hujung",
+          "Kampung Datuk Keramat",
+          "54000 Kuala Lumpur"
+        ],
+        "mapsQuery": "Al-Madrasatul Ittifaqiyah, Jalan Keramat Hujung, Kampung Datuk Keramat, 54000 Kuala Lumpur",
+        "socialHeading": "FOLLOW US",
+        "emailLabel": "EMAIL",
+        "email": "",
+        "phoneLabel": "PHONE",
+        "phone": ""
+      }
+    }
+  ]
+}

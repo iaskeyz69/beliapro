@@ -1,0 +1,79 @@
+---
+import Reveal from '../Reveal.astro';
+import { inlineHtml } from '../../lib/format';
+
+interface Item {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  variant: string;
+  eyebrow: string;
+  heading: string;
+  intro: string;
+  items: Item[];
+}
+
+const { variant, eyebrow, heading, intro, items } = Astro.props;
+---
+
+{
+  variant === 'foundation' ? (
+    <section class="py-section-gap px-8 bg-surface-container-lowest">
+      <div class="max-w-7xl mx-auto">
+        <Reveal>
+          <div class="flex flex-col md:flex-row justify-between items-end mb-stack-lg gap-gutter">
+            <h2 class="text-headline-responsive text-white">{heading}</h2>
+            {intro && (
+              <p class="font-body-md text-body-md text-secondary max-w-md" set:html={inlineHtml(intro)} />
+            )}
+          </div>
+        </Reveal>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mt-stack-lg">
+          {items.map((item, i) => (
+            <Reveal delay={i * 100}>
+              <div class="bg-[#1A1A1A] p-10 rounded-[20px] border border-white/10 hover:border-primary-container/30 transition-all duration-500 group h-full">
+                {item.icon && (
+                  <span class="material-symbols-outlined text-primary-container mb-stack-md text-4xl">{item.icon}</span>
+                )}
+                <h3 class="text-headline-md-responsive text-white mb-4">{item.title}</h3>
+                <p class="font-body-md text-body-md text-secondary-container" set:html={inlineHtml(item.description)} />
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section class="min-h-[70vh] md:min-h-screen flex items-center justify-center py-section-gap px-8 bg-surface-container-lowest">
+      <div class="max-w-7xl w-full">
+        <Reveal>
+          <div class="text-center mb-24">
+            {eyebrow && (
+              <span class="font-label-caps text-primary-container tracking-[0.2em] mb-4 block">{eyebrow}</span>
+            )}
+            <h2 class="text-headline-responsive text-white">{heading}</h2>
+            {intro && (
+              <p class="font-body-lg text-secondary max-w-2xl mx-auto mt-6" set:html={inlineHtml(intro)} />
+            )}
+          </div>
+        </Reveal>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {items.map((item, i) => (
+            <Reveal delay={i * 100}>
+              <div class="glass-card p-10 rounded-[20px] flex flex-col gap-6 group hover:border-primary-container/50 transition-colors h-full">
+                {item.icon && <span class="material-symbols-outlined text-primary-container text-4xl">{item.icon}</span>}
+                <div>
+                  <h3 class="text-headline-md-responsive text-white mb-3">{item.title}</h3>
+                  <p class="font-body-md text-secondary" set:html={inlineHtml(item.description)} />
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

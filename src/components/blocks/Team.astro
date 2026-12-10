@@ -1,0 +1,46 @@
+---
+import Reveal from '../Reveal.astro';
+import { resolveImage } from '../../lib/format';
+
+interface Member {
+  name: string;
+  title: string;
+  image: { discriminant: 'url' | 'upload'; value: string | null };
+  imageFocus: string;
+}
+
+interface Props {
+  heading: string;
+  members: Member[];
+}
+
+const { heading, members } = Astro.props;
+---
+
+<section class="py-section-gap px-8">
+  <Reveal>
+    <h2 class="text-headline-responsive text-white mb-section-gap text-center">{heading}</h2>
+  </Reveal>
+  <div class="flex flex-wrap justify-center gap-x-12 gap-y-16 max-w-6xl mx-auto">
+    {
+      members.map((member, i) => (
+        <Reveal delay={i * 100} class="group w-full max-w-[280px]">
+          <div class="aspect-[4/5] overflow-hidden rounded-[20px] border border-white/10 mb-stack-md relative bg-surface-container">
+            <img
+              class:list={[
+                'w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105',
+                member.imageFocus === 'upper' && 'scale-110 object-[center_30%]',
+              ]}
+              alt={`${member.name}, ${member.title}`}
+              src={resolveImage(member.image)}
+            />
+          </div>
+          <div class="text-center">
+            <h4 class="text-headline-md-responsive text-white">{member.name}</h4>
+            <p class="font-label-caps text-label-caps text-primary-container uppercase">{member.title}</p>
+          </div>
+        </Reveal>
+      ))
+    }
+  </div>
+</section>

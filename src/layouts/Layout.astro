@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import NavBar from '../components/NavBar.astro';
 import Footer from '../components/Footer.astro';
+import { getSettings } from '../lib/content';
+import { imageSrc } from '../lib/format';
 
 interface Props {
   title: string;
@@ -9,13 +11,16 @@ interface Props {
   image?: string;
 }
 
+const settings = await getSettings();
+
 const {
   title,
-  description = 'Kelab Belia Progresif Datuk Keramat (BELIAPRO) — a Malaysian youth organization in Kuala Lumpur dedicated to developing and empowering young people.',
-  image = '/images/home.png',
+  description = settings.defaultDescription,
+  image = settings.defaultOgImage || '/images/home.png',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const shareImage = imageSrc(image);
 ---
 
 <!doctype html>
@@ -34,7 +39,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <link rel="canonical" href={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image" content={new URL(shareImage, Astro.site)} />
     <meta property="og:type" content="website" />
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
@@ -46,8 +51,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     />
   </head>
   <body class="font-body-md selection:bg-primary-container selection:text-on-primary-container antialiased">
-    <NavBar />
+    <NavBar settings={settings} />
     <slot />
-    <Footer />
+    <Footer settings={settings} />
   </body>
 </html>

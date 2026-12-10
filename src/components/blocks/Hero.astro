@@ -1,0 +1,92 @@
+---
+import { inlineHtml } from '../../lib/format';
+
+interface Button {
+  label: string;
+  href: string;
+  style: string;
+  icon: string;
+}
+
+interface Props {
+  eyebrow: string;
+  italic: string;
+  heading: string;
+  body: string;
+  buttons: Button[];
+  scrollLabel: string;
+}
+
+const { eyebrow, italic, heading, body, buttons, scrollLabel } = Astro.props;
+
+const buttonClass: Record<string, string> = {
+  yellow:
+    'bg-primary-container text-on-primary-container px-10 py-5 rounded-full font-bold text-lg hover:brightness-110 transition-all scale-100 active:scale-95',
+  white:
+    'bg-white text-black px-10 py-5 rounded-full font-bold text-lg hover:bg-primary-container transition-all scale-100 active:scale-95',
+  black:
+    'bg-black text-white px-10 py-5 rounded-full font-bold text-lg hover:brightness-110 transition-all scale-100 active:scale-95',
+  outline:
+    'border border-white/20 text-white px-10 py-5 rounded-full font-bold text-lg hover:bg-white/10 transition-all scale-100 active:scale-95 flex items-center gap-2',
+  'outline-dark':
+    'border border-black/20 text-on-primary px-10 py-5 rounded-full font-bold text-lg hover:bg-black/5 transition-all scale-100 active:scale-95 flex items-center gap-2',
+};
+---
+
+<section
+  class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-32 pb-section-gap overflow-hidden"
+>
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-bg__orb hero-bg__orb--yellow"></div>
+    <div class="hero-bg__orb hero-bg__orb--warm"></div>
+    <div class="hero-bg__orb hero-bg__orb--cool"></div>
+    <div class="hero-bg__grid"></div>
+    <div class="hero-bg__line"></div>
+    <div class="hero-bg__vignette"></div>
+  </div>
+  <div class="relative z-10 max-w-5xl mx-auto">
+    {
+      eyebrow && (
+        <span class="hero-fade font-label-caps text-label-caps text-primary-container uppercase mb-6 block tracking-[0.4em]">
+          {eyebrow}
+        </span>
+      )
+    }
+    {
+      italic && (
+        <p class="hero-fade hero-fade-delay-1 font-body-lg text-secondary/70 mb-4 italic">{italic}</p>
+      )
+    }
+    <h1 class="hero-fade hero-fade-delay-2 text-display-responsive text-white mb-8 tracking-tighter leading-none text-glow">
+      {heading}
+    </h1>
+    {
+      body && (
+        <p
+          class="hero-fade hero-fade-delay-3 font-body-lg text-body-lg text-secondary max-w-2xl mx-auto mb-12 opacity-80"
+          set:html={inlineHtml(body)}
+        />
+      )
+    }
+    {
+      buttons.length > 0 && (
+        <div class="hero-fade hero-fade-delay-4 flex flex-col sm:flex-row items-center justify-center gap-6">
+          {buttons.map((button) => (
+            <a href={button.href} class={buttonClass[button.style] ?? buttonClass.yellow}>
+              {button.icon && <span class="material-symbols-outlined text-xl">{button.icon}</span>}
+              {button.label}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+  {
+    scrollLabel && (
+      <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-40 z-10">
+        <span class="font-label-caps text-[10px] tracking-widest uppercase">{scrollLabel}</span>
+        <div class="scroll-line w-[1px] h-16 bg-gradient-to-b from-white to-transparent" />
+      </div>
+    )
+  }
+</section>

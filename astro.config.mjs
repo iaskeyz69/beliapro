@@ -1,9 +1,14 @@
 // @ts-check
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import { loadEnv } from 'vite';
 
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
+import markdoc from '@astrojs/markdoc';
+import keystatic from '@keystatic/astro';
+import vercel from '@astrojs/vercel';
 
 const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
 
@@ -21,9 +26,25 @@ if (!web3formsAccessKey && process.env.VERCEL) {
   );
 }
 
+function readSiteUrl() {
+  try {
+    const settings = JSON.parse(
+      readFileSync(new URL('./src/content/settings.json', import.meta.url), 'utf8'),
+    );
+    if (typeof settings.siteUrl === 'string' && settings.siteUrl.startsWith('http')) {
+      return settings.siteUrl.replace(/\/$/, '');
+    }
+  } catch {
+    // Content file is the source of truth once it exists.
+  }
+  return 'https://beliapro.org';
+}
+
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://beliapro.com',
+  site: readSiteUrl(),
+  output: 'static',
+  adapter: vercel(),
   vite: {
     plugins: [tailwindcss()],
     envPrefix: ['PUBLIC_', 'WEB3FORMS_'],
@@ -31,5 +52,12 @@ export default defineConfig({
       'import.meta.env.WEB3FORMS_ACCESS_KEY': JSON.stringify(web3formsAccessKey),
     },
   },
-  integrations: [sitemap()],
+  integrations: [
+    react(),
+    markdoc(),
+    sitemap({
+      filter: (page) => !page.includes('/keystatic') && !page.includes('/api/'),
+    }),
+    keystatic(),
+  ],
 });
