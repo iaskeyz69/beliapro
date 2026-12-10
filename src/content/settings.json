@@ -4,7 +4,7 @@
   "tagline": "Membina Generasi Muda Berintegriti",
   "defaultDescription": "Kelab Belia Progresif Datuk Keramat (BELIAPRO) — a Malaysian youth organization in Kuala Lumpur dedicated to developing and empowering young people.",
   "defaultOgImage": "/images/home.png",
-  "logo": "/images/BELIAPRO_logo_transparent.png",
+  "logo": "/images/logo.png",
   "logoAlt": "BELIAPRO",
   "headerCtaLabel": "Join Us",
   "headerCtaHref": "/contact",
@@ -28,6 +28,10 @@
     {
       "label": "Contact",
       "href": "/contact"
+    },
+    {
+      "label": "Test",
+      "href": "/test"
     }
   ],
   "footerBlurb": "Kelab Belia Progresif Datuk Keramat — building youth character and national loyalty through the principles of Rukun Negara.",
